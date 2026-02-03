@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoorain, Be My Valentine 💖</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom right, #ffe6f0, #ffd6e8);
+            overflow: hidden;
+        }
+
+        h1 {
+            margin-top: 80px;
+            font-size: 2.2em;
+            color: #ff4d88;
+            padding: 0 15px;
+        }
+
+        button {
+            padding: 12px 20px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+
+        #yesBtn {
+            background-color: #ff66a3;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #888;
+            color: white;
+        }
+
+        /* Floating hearts */
+        .heart {
+            position: fixed;
+            bottom: -20px;
+            font-size: 20px;
+            animation: floatUp 6s linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(-110vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Hoorain, will you be my Valentine? 💘</h1>
+
+    <button id="yesBtn" onclick="sayYes()">Yes 💖</button>
+    <button id="noBtn" onclick="growYes()">No 😢</button>
+
+    <!-- Romantic Music -->
+    <audio autoplay loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        let noClicks = 0;
+
+        function sayYes() {
+            document.body.innerHTML = `
+                <h1>YAY Hoorain!!! 💕🥰<br>Best Valentine Ever 💖</h1>
+            `;
+        }
+
+        function growYes() {
+            noClicks++;
+
+            const yesBtn = document.getElementById("yesBtn");
+            const noBtn = document.getElementById("noBtn");
+
+            let currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentSize + 8) + "px";
+            yesBtn.style.padding = (12 + noClicks * 4) + "px " + (20 + noClicks * 6) + "px";
+
+            noBtn.style.transform = "scale(" + (1 - noClicks * 0.12) + ")";
+
+            if (noClicks >= 5) {
+                noBtn.style.display = "none";
+                yesBtn.style.fontSize = "48px";
+                yesBtn.style.padding = "25px 50px";
+                document.querySelector("h1").innerText = "Hoorain… there's only one correct answer now 😌💖";
+            }
+        }
+
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "💖";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+            heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        setInterval(createHeart, 300);
+    </script>
+
+</body>
+</html>
